@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduResults — School Result Management</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">E</div><div><b>EduResults</b><small>School management</small></div></div>
+    <div class="school-switch"><span class="muted">DEMO SCHOOL</span><b>Bright Future Academy</b><small>Multi-school ready prototype</small></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-page="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav" data-page="students"><span>♙</span> Students</button>
+    <button class="nav" data-page="academics"><span>▤</span> Academics</button>
+    <button class="nav" data-page="scores"><span>✎</span> Score entry</button>
+    <button class="nav" data-page="results"><span>▧</span> Results & report cards</button>
+    <div class="sidebar-bottom"><div class="avatar">JA</div><div><b>Jane Admin</b><small>School administrator</small></div><span class="muted">⋯</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">BRIGHT FUTURE ACADEMY</span><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><span class="term-pill">2026/2027 · First Term</span><button class="icon-btn" title="Notifications">♧</button><div class="avatar">JA</div></div></header>
+    <section id="dashboard" class="page active">
+      <div class="welcome"><div><h2>Good afternoon, Jane 👋</h2><p>Here’s what’s happening at your school today.</p></div><button class="primary" onclick="go('scores')">＋ Enter results</button></div>
+      <div class="stats">
+        <article class="stat"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><strong>486</strong><small><i>↑ 12</i> from last term</small></article>
+        <article class="stat"><div class="stat-top"><span>Classes</span><span class="stat-icon purple">▤</span></div><strong>18</strong><small>Across both school sections</small></article>
+        <article class="stat"><div class="stat-top"><span>Results submitted</span><span class="stat-icon green">✓</span></div><strong>72%</strong><small>13 of 18 class result sets</small></article>
+        <article class="stat"><div class="stat-top"><span>Pending review</span><span class="stat-icon orange">◷</span></div><strong>5</strong><small>Class result sets awaiting review</small></article>
+      </div>
+      <div class="two-col">
+        <article class="panel"><div class="panel-head"><div><h3>Result submission</h3><p>Progress by school section</p></div><span class="tag">First Term</span></div>
+          <div class="progress-row"><div class="progress-title"><b>Elementary</b><span>8 of 10 classes <strong>80%</strong></span></div><div class="track"><div style="width:80%"></div></div></div>
+          <div class="progress-row"><div class="progress-title"><b>Secondary</b><span>5 of 8 classes <strong>63%</strong></span></div><div class="track purple-track"><div style="width:63%"></div></div></div>
+          <div class="legend"><span><i class="dot blue-dot"></i> Elementary</span><span><i class="dot purple-dot"></i> Secondary</span></div>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Common administrative tasks</p></div></div>
+          <div class="quick-grid"><button onclick="go('students')"><b>＋</b><span>Add student</span></button><button onclick="go('academics')"><b>▤</b><span>Manage classes</span></button><button onclick="go('scores')"><b>✎</b><span>Enter scores</span></button><button onclick="go('results')"><b>▧</b><span>View report cards</span></button></div>
+        </article>
+      </div>
+      <article class="panel table-panel"><div class="panel-head"><div><h3>Recent activity</h3><p>Latest updates from your school</p></div><button class="text-btn" onclick="go('results')">View all results →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>CLASS</th><th>SECTION</th><th>SUBJECT / ACTIVITY</th><th>UPDATED BY</th><th>STATUS</th></tr></thead><tbody>
+          <tr><td><b>JSS 2A</b></td><td>Secondary</td><td>Mathematics scores</td><td>Mr. Adewale</td><td><span class="status done">Submitted</span></td></tr>
+          <tr><td><b>Primary 4</b></td><td>Elementary</td><td>Third-term assessment</td><td>Mrs. Okafor</td><td><span class="status review">In review</span></td></tr>
+          <tr><td><b>SS 1B</b></td><td>Secondary</td><td>English Language scores</td><td>Mrs. Bello</td><td><span class="status done">Submitted</span></td></tr>
+          <tr><td><b>Primary 2</b></td><td>Elementary</td><td>Class teacher remarks</td><td>Mr. James</td><td><span class="status pending">Pending</span></td></tr>
+        </tbody></table></div>
+      </article>
+    </section>
+
+    <section id="students" class="page">
+      <div class="section-toolbar"><div><h2>Student directory</h2><p>Manage pupil and student records across school sections.</p></div><button class="primary" onclick="openStudentModal()">＋ Add student</button></div>
+      <div class="filters"><input id="studentSearch" placeholder="Search name or admission number…" oninput="renderStudents()"/><select id="studentSection" onchange="renderStudents()"><option value="">All sections</option><option>Elementary</option><option>Secondary</option></select><select id="studentClass" onchange="renderStudents()"><option value="">All classes</option><option>Primary 4</option><option>Primary 5</option><option>JSS 2A</option><option>SS 1B</option></select></div>
+      <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ADMISSION NO.</th><th>SECTION</th><th>CLASS</th><th>GENDER</th><th>STATUS</th></tr></thead><tbody id="studentRows"></tbody></table></div></article>
+    </section>
+
+    <section id="academics" class="page">
+      <div class="section-toolbar"><div><h2>Academic setup</h2><p>Configure sessions, terms, classes and subjects.</p></div><button class="primary" onclick="toast('Academic setup saved in this demo.')">Save configuration</button></div>
+      <div class="setup-grid">
+        <article class="panel"><h3>Academic calendar</h3><label>Current session</label><select><option>2026/2027</option><option>2025/2026</option></select><label>Current term</label><select><option>First Term</option><option>Second Term</option><option>Third Term</option></select><label>School name</label><input value="Bright Future Academy"/><label>Result grading profile</label><select><option>Configurable standard scale</option><option>School-specific scale</option></select></article>
+        <article class="panel"><h3>School sections</h3><div class="setting-line"><div><b>Elementary</b><small>Primary 1 – Primary 6</small></div><span class="status done">Active</span></div><div class="setting-line"><div><b>Secondary</b><small>JSS 1 – SS 3</small></div><span class="status done">Active</span></div><h3 class="spaced">Assessment structure</h3><div class="setting-line"><div><b>Continuous assessment</b><small>Classwork, tests and assignments</small></div><b>40%</b></div><div class="setting-line"><div><b>Examination</b><small>End-of-term examination</small></div><b>60%</b></div><small class="muted">Demo defaults only. Configure weighting per school before production use.</small></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h3>Classes & subjects</h3><p>Illustrative academic structure</p></div></div><div class="class-cards"><div><b>Primary 4</b><small>Elementary · 32 students</small><p>English · Mathematics · Basic Science · Social Studies · Civic Education</p></div><div><b>JSS 2A</b><small>Secondary · 28 students</small><p>English · Mathematics · Basic Science · Basic Technology · Business Studies</p></div><div><b>SS 1B</b><small>Secondary · 25 students</small><p>English · Mathematics · Biology · Chemistry · Physics · Economics</p></div></div></article>
+    </section>
+
+    <section id="scores" class="page">
+      <div class="section-toolbar"><div><h2>Score entry</h2><p>Enter assessment scores for a class and subject.</p></div><span class="tag">Demo data</span></div>
+      <article class="panel">
+        <div class="score-filters"><div><label>School section</label><select id="scoreSection" onchange="updateScoreClasses()"><option>Elementary</option><option>Secondary</option></select></div><div><label>Class</label><select id="scoreClass"><option>Primary 4</option><option>Primary 5</option></select></div><div><label>Subject</label><select id="scoreSubject"><option>Mathematics</option><option>English Language</option><option>Basic Science</option></select></div><div><label>Term</label><select><option>First Term · 2026/2027</option><option>Second Term · 2026/2027</option></select></div></div>
+        <div class="score-note">Assessment configuration: Continuous Assessment <b>40 marks</b> + Examination <b>60 marks</b> = 100.</div>
+        <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>CA (40)</th><th>EXAM (60)</th><th>TOTAL</th><th>GRADE</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+        <div class="form-footer"><span class="muted">Changes are held locally in this browser demo.</span><button class="primary" onclick="saveScores()">Save scores</button></div>
+      </article>
+    </section>
+
+    <section id="results" class="page">
+      <div class="section-toolbar"><div><h2>Results & report cards</h2><p>Preview student performance and generate a printable report.</p></div><button class="primary" onclick="window.print()">⤓ Print / Save PDF</button></div>
+      <article class="panel">
+        <div class="score-filters"><div><label>Student</label><select id="reportStudent" onchange="renderReport()"><option value="0">Amara Okafor</option><option value="1">Daniel Bello</option><option value="2">Chisom James</option></select></div><div><label>Session</label><select><option>2026/2027</option></select></div><div><label>Term</label><select><option>First Term</option><option>Second Term</option></select></div></div>
+        <div id="reportCard" class="report-card"></div>
+      </article>
+    </section>
+  </main>
+  <div id="modal" class="modal"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><h2>Add student</h2><label>Full name</label><input id="newName" placeholder="Student full name"/><label>Admission number</label><input id="newAdmission" placeholder="e.g. BFA/2026/031"/><label>School section</label><select id="newSection"><option>Elementary</option><option>Secondary</option></select><label>Class</label><select id="newClass"><option>Primary 4</option><option>Primary 5</option><option>JSS 2A</option><option>SS 1B</option></select><div class="form-footer"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="addStudent()">Add student</button></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body></html>
